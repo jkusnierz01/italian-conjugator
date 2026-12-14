@@ -590,50 +590,430 @@
     },
   ];
 
+  /* Zdania w kontekście: bez podanego zaimka, z pytaniami, przeczeniami i różnymi podmiotami.
+     c(czasownik, osoba, polskie zdanie, włoski tekst przed luką, po luce, [odpowiedzi gdy rodzaj jest znany]) */
+  function c(verbId, personId, pl, before, after, answers) {
+    return { verbId: verbId, personId: personId, pl: pl, before: before, after: after, answers: answers };
+  }
+
+  const CONTEXT = [
+    c("essere", "noi", "Jesteśmy zmęczeni, bo dużo pracujemy.", "", "stanchi, perché lavoriamo molto."),
+    c("essere", "lui", "Czy Marco jest w biurze?", "Marco", "in ufficio?"),
+    c("essere", "loro", "Moich rodziców nie ma w domu.", "I miei genitori non", "a casa."),
+    c("essere", "tu", "Skąd jesteś?", "Di dove", "?"),
+    c("essere", "voi", "Jesteście gotowi?", "", "pronti?"),
+    c("avere", "io", "Mam dwa bilety na koncert.", "", "due biglietti per il concerto."),
+    c("avere", "lui", "Ile lat ma twój brat?", "Quanti anni", "tuo fratello?"),
+    c("avere", "noi", "Dziś nie mamy czasu.", "Oggi non", "tempo."),
+    c("avere", "tu", "Masz długopis?", "", "una penna?"),
+    c("avere", "loro", "Moi przyjaciele mają psa.", "I miei amici", "un cane."),
+    c("parlare", "tu", "Mówisz po angielsku?", "", "inglese?"),
+    c("parlare", "lui", "Mój szef mówi bardzo szybko.", "Il mio capo", "molto velocemente."),
+    c("parlare", "noi", "W domu rozmawiamy po polsku.", "A casa", "polacco."),
+    c("parlare", "loro", "Dzieci nie rozmawiają z nauczycielem.", "I bambini non", "con l'insegnante."),
+    c("abitare", "io", "Mieszkam w Warszawie od dwóch lat.", "", "a Varsavia da due anni."),
+    c("abitare", "tu", "Gdzie mieszkasz?", "Dove", "?"),
+    c("abitare", "lui", "Moja siostra mieszka blisko dworca.", "Mia sorella", "vicino alla stazione."),
+    c("abitare", "voi", "Mieszkacie w centrum czy na przedmieściach?", "", "in centro o in periferia?"),
+    c("lavorare", "lui", "Mój ojciec pracuje w szpitalu.", "Mio padre", "in ospedale."),
+    c("lavorare", "noi", "W soboty nie pracujemy.", "Il sabato non", "."),
+    c("lavorare", "tu", "Gdzie pracujesz?", "Dove", "?"),
+    c("lavorare", "loro", "Anna i Luca pracują razem.", "Anna e Luca", "insieme."),
+    c("ascoltare", "io", "W samochodzie słucham radia.", "In macchina", "la radio."),
+    c("ascoltare", "voi", "Słuchacie mnie?", "Mi", "?"),
+    c("ascoltare", "lui", "Luca nigdy nie słucha rodziców.", "Luca non", "mai i genitori."),
+    c("ascoltare", "noi", "Wieczorem słuchamy muzyki klasycznej.", "La sera", "musica classica."),
+    c("arrivare", "lui", "Pociąg przyjeżdża o dziesiątej.", "Il treno", "alle dieci."),
+    c("arrivare", "tu", "O której przyjeżdżasz do Rzymu?", "A che ora", "a Roma?"),
+    c("arrivare", "noi", "Zawsze przychodzimy na czas.", "", "sempre in orario."),
+    c("arrivare", "loro", "Goście przychodzą dziś wieczorem.", "Gli ospiti", "stasera."),
+    c("chiamare", "io", "Zadzwonię do ciebie jutro.", "Ti", "domani."),
+    c("chiamare", "lui", "Kelner woła dla nas taksówkę.", "Il cameriere", "un taxi per noi."),
+    c("chiamare", "tu", "Dlaczego nie dzwonisz do Marii?", "Perché non", "Maria?"),
+    c("chiamare", "voi", "Dzwonicie do dziadków w niedzielę?", "", "i nonni la domenica?"),
+    c("comprare", "noi", "Na targu kupujemy owoce i warzywa.", "Al mercato", "frutta e verdura."),
+    c("comprare", "lui", "Paolo kupuje gazetę każdego ranka.", "Paolo", "il giornale ogni mattina."),
+    c("comprare", "io", "Nie kupuję mięsa.", "Non", "carne."),
+    c("comprare", "loro", "Turyści kupują pamiątki.", "I turisti", "dei souvenir."),
+    c("giocare", "tu", "Grasz w piłkę w weekend?", "", "a calcio nel fine settimana?"),
+    c("giocare", "loro", "Dzieci bawią się w parku.", "I bambini", "nel parco."),
+    c("giocare", "noi", "Wieczorem gramy w karty z przyjaciółmi.", "La sera", "a carte con gli amici."),
+    c("giocare", "lui", "Mój brat nie gra w tenisa.", "Mio fratello non", "a tennis."),
+    c("pensare", "io", "Myślę, że masz rację.", "", "che hai ragione."),
+    c("pensare", "tu", "O czym myślisz?", "A cosa", "?"),
+    c("pensare", "lui", "Giulia zawsze myśli o pracy.", "Giulia", "sempre al lavoro."),
+    c("pensare", "voi", "Co myślicie o tym filmie?", "Che cosa", "di questo film?"),
+    c("andare", "io", "W poniedziałek jadę pociągiem do Mediolanu.", "Lunedì", "a Milano in treno."),
+    c("andare", "tu", "Dokąd idziesz?", "Dove", "?"),
+    c("andare", "noi", "Idziemy dziś wieczorem do kina?", "Stasera", "al cinema?"),
+    c("andare", "loro", "Moi rodzice jadą w sierpniu nad morze.", "I miei genitori", "al mare ad agosto."),
+    c("andare", "lui", "Jak leci?", "Come", "?"),
+    c("fare", "io", "Rano jem śniadanie w barze.", "La mattina", "colazione al bar."),
+    c("fare", "tu", "Co robisz w wolnym czasie?", "Che cosa", "nel tempo libero?"),
+    c("fare", "noi", "W sobotę robimy zakupy.", "Il sabato", "la spesa."),
+    c("fare", "lui", "Dziś jest zimno.", "Oggi", "freddo."),
+    c("fare", "voi", "Co robicie dziś wieczorem?", "Che cosa", "stasera?"),
+    c("stare", "tu", "Jak się masz?", "Come", "?"),
+    c("stare", "lui", "Babcia źle się czuje.", "La nonna", "male."),
+    c("stare", "noi", "W niedzielę zostajemy w domu.", "La domenica", "a casa."),
+    c("stare", "loro", "Dzieci są cicho.", "I bambini", "zitti."),
+    c("mangiare", "tu", "Jesz mięso?", "", "la carne?"),
+    c("mangiare", "noi", "W piątek jemy rybę.", "Il venerdì", "il pesce."),
+    c("mangiare", "loro", "Włosi jedzą kolację późno.", "Gli italiani", "tardi la sera."),
+    c("mangiare", "io", "W południe jem kanapkę.", "A mezzogiorno", "un panino."),
+    c("cominciare", "lui", "Film zaczyna się o dziewiątej.", "Il film", "alle nove."),
+    c("cominciare", "tu", "Kiedy zaczynasz nową pracę?", "Quando", "il nuovo lavoro?"),
+    c("cominciare", "noi", "Zaczynamy lekcję od ćwiczenia.", "", "la lezione con un esercizio."),
+    c("cominciare", "loro", "Wakacje zaczynają się w lipcu.", "Le vacanze", "a luglio."),
+    c("pagare", "io", "Ja płacę!", "", "io!"),
+    c("pagare", "tu", "Płacisz gotówką czy kartą?", "", "in contanti o con la carta?"),
+    c("pagare", "voi", "Ile płacicie za mieszkanie?", "Quanto", "per l'appartamento?"),
+    c("pagare", "loro", "Studenci płacą mniej.", "Gli studenti", "di meno."),
+    c("cercare", "tu", "Czego szukasz?", "Che cosa", "?"),
+    c("cercare", "noi", "Szukamy taniego hotelu.", "", "un albergo economico."),
+    c("cercare", "lui", "Mój kolega szuka pracy w Rzymie.", "Il mio amico", "lavoro a Roma."),
+    c("cercare", "io", "Przepraszam, szukam dworca.", "Scusi,", "la stazione."),
+    c("studiare", "tu", "Co studiujesz na uniwersytecie?", "Che cosa", "all'università?"),
+    c("studiare", "noi", "Uczymy się włoskiego od października.", "", "italiano da ottobre."),
+    c("studiare", "lui", "Marco zawsze uczy się w nocy.", "Marco", "sempre di notte."),
+    c("studiare", "voi", "Uczycie się razem?", "", "insieme?"),
+    c("prendere", "io", "Biorę kawę.", "", "un caffè."),
+    c("prendere", "tu", "Jedziesz autobusem czy metrem?", "", "l'autobus o la metro?"),
+    c("prendere", "lui", "Anna zawsze bierze taksówkę.", "Anna", "sempre il taxi."),
+    c("prendere", "noi", "Czego się napijemy?", "Che cosa", "?"),
+    c("leggere", "tu", "Co czytasz?", "Che cosa", "?"),
+    c("leggere", "lui", "Dziadek czyta gazetę w barze.", "Il nonno", "il giornale al bar."),
+    c("leggere", "noi", "Wieczorem czytamy dzieciom bajkę.", "La sera", "una favola ai bambini."),
+    c("leggere", "io", "Nie czytam dużo.", "Non", "molto."),
+    c("scrivere", "io", "Piszę maila do szefa.", "", "una mail al capo."),
+    c("scrivere", "tu", "Jak piszesz swoje nazwisko?", "Come", "il tuo cognome?"),
+    c("scrivere", "loro", "Uczniowie piszą test.", "Gli studenti", "un test."),
+    c("scrivere", "voi", "Piszecie do mnie z wakacji?", "Mi", "dalle vacanze?"),
+    c("vivere", "lui", "Mój wujek mieszka sam.", "Mio zio", "da solo."),
+    c("vivere", "noi", "Żyjemy w małym mieście.", "", "in una piccola città."),
+    c("vivere", "loro", "Moi dziadkowie mieszkają na wsi.", "I miei nonni", "in campagna."),
+    c("vivere", "tu", "Mieszkasz sama?", "", "da sola?"),
+    c("mettere", "io", "Wkładam klucze do torby.", "", "le chiavi nella borsa."),
+    c("mettere", "tu", "Dodajesz cukier do kawy?", "", "lo zucchero nel caffè?"),
+    c("mettere", "lui", "Tata wstawia samochód do garażu.", "Il papà", "la macchina in garage."),
+    c("vedere", "tu", "Widzisz tamten dom?", "", "quella casa?"),
+    c("vedere", "noi", "Z okna widzimy morze.", "Dalla finestra", "il mare."),
+    c("vedere", "lui", "Babcia nie widzi dobrze.", "La nonna non", "bene."),
+    c("vedere", "voi", "Oglądacie dziś wieczorem mecz?", "", "la partita stasera?"),
+    c("chiudere", "lui", "Sklep zamykają o siódmej.", "Il negozio", "alle sette."),
+    c("chiudere", "io", "Zamykam drzwi na klucz.", "", "la porta a chiave."),
+    c("chiudere", "loro", "Muzea zamykają o szóstej.", "I musei", "alle sei."),
+    c("conoscere", "tu", "Znasz dobrą restaurację?", "", "un buon ristorante?"),
+    c("conoscere", "io", "Nie znam twojej siostry.", "Non", "tua sorella."),
+    c("conoscere", "noi", "Dobrze znamy Rzym.", "", "bene Roma."),
+    c("conoscere", "loro", "Wszyscy znają tę piosenkę.", "Tutti", "questa canzone."),
+    c("dormire", "tu", "Dobrze śpisz?", "", "bene?"),
+    c("dormire", "lui", "Dziecko śpi w swoim pokoju.", "Il bambino", "nella sua camera."),
+    c("dormire", "noi", "Na wakacjach śpimy do dziesiątej.", "In vacanza", "fino alle dieci."),
+    c("dormire", "io", "Nie śpię dobrze, kiedy jest gorąco.", "Non", "bene quando fa caldo."),
+    c("partire", "lui", "Autobus odjeżdża za pięć minut.", "L'autobus", "tra cinque minuti."),
+    c("partire", "noi", "Jutro wyjeżdżamy na wakacje.", "Domani", "per le vacanze."),
+    c("partire", "tu", "Kiedy wyjeżdżasz?", "Quando", "?"),
+    c("partire", "loro", "Moi przyjaciele wyjeżdżają do Hiszpanii.", "I miei amici", "per la Spagna."),
+    c("aprire", "lui", "Bank otwierają o wpół do dziewiątej.", "La banca", "alle otto e mezza."),
+    c("aprire", "io", "Otwieram okno, bo jest gorąco.", "", "la finestra perché fa caldo."),
+    c("aprire", "voi", "Otwieracie prezenty teraz?", "", "i regali adesso?"),
+    c("sentire", "tu", "Słyszysz mnie?", "Mi", "?"),
+    c("sentire", "noi", "Nie słyszymy dobrze.", "Non", "bene."),
+    c("sentire", "lui", "Marco słyszy hałas na ulicy.", "Marco", "un rumore in strada."),
+    c("finire", "io", "Kończę pracę o piątej.", "", "di lavorare alle cinque."),
+    c("finire", "tu", "O której kończysz lekcje?", "A che ora", "le lezioni?"),
+    c("finire", "noi", "Nie kończymy przed północą.", "Non", "prima di mezzanotte."),
+    c("finire", "loro", "Studenci kończą egzamin.", "Gli studenti", "l'esame."),
+    c("finire", "voi", "Kiedy kończycie kurs?", "Quando", "il corso?"),
+    c("capire", "io", "Przepraszam, nie rozumiem.", "Scusi, non", "."),
+    c("capire", "tu", "Rozumiesz, co mówię?", "", "cosa dico?"),
+    c("capire", "lui", "Mój tata nie rozumie po włosku.", "Mio padre non", "l'italiano."),
+    c("capire", "voi", "Rozumiecie ćwiczenie?", "", "l'esercizio?"),
+    c("preferire", "io", "Wolę herbatę od kawy.", "", "il tè al caffè."),
+    c("preferire", "tu", "Wolisz morze czy góry?", "", "il mare o la montagna?"),
+    c("preferire", "loro", "Dzieci wolą pizzę.", "I bambini", "la pizza."),
+    c("preferire", "noi", "Wolimy jechać pociągiem.", "", "andare in treno."),
+    c("pulire", "io", "W sobotę sprzątam mieszkanie.", "Il sabato", "l'appartamento."),
+    c("pulire", "lui", "Kto sprząta kuchnię?", "Chi", "la cucina?"),
+    c("pulire", "voi", "Często sprzątacie?", "", "spesso?"),
+    c("dovere", "io", "Muszę iść, cześć!", "", "andare, ciao!"),
+    c("dovere", "tu", "Musisz zapłacić przy kasie.", "", "pagare alla cassa."),
+    c("dovere", "noi", "Jutro musimy wcześnie wstać.", "Domani", "alzarci presto."),
+    c("dovere", "loro", "Studenci muszą mówić po włosku.", "Gli studenti", "parlare italiano."),
+    c("potere", "io", "Czy mogę wejść?", "", "entrare?"),
+    c("potere", "tu", "Możesz mówić wolniej?", "", "parlare più piano?"),
+    c("potere", "lui", "Marco nie może przyjść na imprezę.", "Marco non", "venire alla festa."),
+    c("potere", "noi", "Możemy zapłacić kartą?", "", "pagare con la carta?"),
+    c("volere", "tu", "Chcesz coś do picia?", "", "qualcosa da bere?"),
+    c("volere", "io", "Nie chcę wracać do domu.", "Non", "tornare a casa."),
+    c("volere", "loro", "Dzieci chcą lody.", "I bambini", "un gelato."),
+    c("volere", "voi", "Chcecie iść do kina?", "", "andare al cinema?"),
+    c("dare", "io", "Daję ci mój numer telefonu.", "Ti", "il mio numero di telefono."),
+    c("dare", "lui", "Nauczyciel daje nam dużo zadań.", "L'insegnante ci", "molti compiti."),
+    c("dare", "tu", "Dasz mi długopis?", "Mi", "una penna?"),
+    c("dare", "loro", "Dziadkowie dają wnukom prezenty.", "I nonni", "dei regali ai nipoti."),
+    c("dire", "tu", "Co mówisz?", "Che cosa", "?"),
+    c("dire", "lui", "Marco mówi, że jest zmęczony.", "Marco", "che è stanco."),
+    c("dire", "io", "Mówię ci prawdę.", "Ti", "la verità."),
+    c("dire", "voi", "Mówicie sąsiadom dzień dobry?", "", "buongiorno ai vicini?"),
+    c("bere", "io", "Rano piję kawę z mlekiem.", "La mattina", "il caffè con il latte."),
+    c("bere", "tu", "Co pijesz?", "Che cosa", "?"),
+    c("bere", "noi", "Nie pijemy alkoholu.", "Non", "alcol."),
+    c("bere", "lui", "Mój tata pije dużo wody.", "Mio padre", "molta acqua."),
+    c("uscire", "io", "Wychodzę z domu o ósmej.", "", "di casa alle otto."),
+    c("uscire", "tu", "Wychodzisz dziś wieczorem?", "", "stasera?"),
+    c("uscire", "loro", "Dziewczyny wychodzą ze szkoły o pierwszej.", "Le ragazze", "da scuola all'una."),
+    c("uscire", "noi", "W sobotę wychodzimy z przyjaciółmi.", "Il sabato", "con gli amici."),
+    c("venire", "tu", "Skąd pochodzisz?", "Da dove", "?"),
+    c("venire", "lui", "Luca przychodzi na kolację o ósmej.", "Luca", "a cena alle otto."),
+    c("venire", "voi", "Przyjdziecie na moje urodziny?", "", "alla mia festa di compleanno?"),
+    c("venire", "io", "Idę z tobą!", "", "con te!"),
+    c("sapere", "io", "Nie wiem.", "Non", "."),
+    c("sapere", "tu", "Wiesz, o której odjeżdża pociąg?", "", "a che ora parte il treno?"),
+    c("sapere", "lui", "Paolo dobrze gotuje.", "Paolo", "cucinare bene."),
+    c("sapere", "noi", "Nie umiemy jeździć na nartach.", "Non", "sciare."),
+    c("chiamarsi", "io", "Dzień dobry, nazywam się Anna Kowalska.", "Buongiorno,", "Anna Kowalska."),
+    c("chiamarsi", "tu", "Jak się nazywasz?", "Come", "?"),
+    c("chiamarsi", "lui", "Jak się nazywa twój pies?", "Come", "il tuo cane?"),
+    c("piacere", "io-sg", "Lubię czytać.", "", "leggere."),
+    c("piacere", "io-pl", "Lubię spaghetti.", "", "gli spaghetti."),
+    c("piacere", "tu-sg", "Lubisz tę pracę?", "", "questo lavoro?"),
+    c("piacere", "noi-sg", "Lubimy podróżować.", "", "viaggiare."),
+    c("esserci", "sg", "Przepraszam, czy jest tu w pobliżu bank?", "Scusi,", "una banca qui vicino?"),
+    c("esserci", "pl", "Na stole są dwa talerze.", "Sul tavolo", "due piatti."),
+    c("esserci", "sg", "W lodówce nie ma mleka.", "Nel frigo non", "latte."),
+    c("esserci", "pl", "Ilu uczniów jest w klasie?", "Quanti studenti", "in classe?"),
+    c("vorrei", "io", "Poproszę dwa bilety do Florencji.", "", "due biglietti per Firenze."),
+    c("vorrei", "io", "Chciałbym zarezerwować stolik dla dwóch osób.", "", "prenotare un tavolo per due persone."),
+
+    c("alzarsi", "io", "Codziennie wstaję o siódmej.", "Ogni giorno", "alle sette."),
+    c("alzarsi", "tu", "O której wstajesz w niedzielę?", "A che ora", "la domenica?"),
+    c("alzarsi", "noi", "Na wakacjach wstajemy późno.", "In vacanza", "tardi."),
+    c("alzarsi", "lui", "Mój tata wstaje bardzo wcześnie.", "Mio padre", "molto presto."),
+    c("svegliarsi", "io", "Budzę się bez budzika.", "", "senza la sveglia."),
+    c("svegliarsi", "lui", "Dziecko budzi się w nocy.", "Il bambino", "di notte."),
+    c("svegliarsi", "loro", "Moi współlokatorzy budzą się w południe.", "I miei coinquilini", "a mezzogiorno."),
+    c("svegliarsi", "voi", "O której się budzicie?", "A che ora", "?"),
+    c("lavarsi", "io", "Myję się zimną wodą.", "", "con l'acqua fredda."),
+    c("lavarsi", "tu", "Myjesz ręce przed obiadem?", "", "le mani prima di pranzo?"),
+    c("lavarsi", "loro", "Dzieci myją zęby.", "I bambini", "i denti."),
+    c("lavarsi", "noi", "Myjemy się rano.", "", "la mattina."),
+    c("vestirsi", "io", "Ubieram się szybko.", "", "in fretta."),
+    c("vestirsi", "lui", "Giulia zawsze ubiera się elegancko.", "Giulia", "sempre in modo elegante."),
+    c("vestirsi", "tu", "Jak się ubierasz na egzamin?", "Come", "per l'esame?"),
+    c("vestirsi", "voi", "Szykujecie się już na imprezę?", "", "per la festa?"),
+    c("divertirsi", "noi", "Na wakacjach bardzo dobrze się bawimy.", "In vacanza", "molto."),
+    c("divertirsi", "tu", "Dobrze się bawisz?", "", "?"),
+    c("divertirsi", "loro", "Studenci dobrze się bawią na imprezie.", "Gli studenti", "alla festa."),
+    c("divertirsi", "io", "Nie bawię się dobrze na dyskotece.", "Non", "in discoteca."),
+    c("riposarsi", "io", "Po pracy odpoczywam na kanapie.", "Dopo il lavoro", "sul divano."),
+    c("riposarsi", "lui", "W niedzielę dziadek odpoczywa.", "La domenica il nonno", "."),
+    c("riposarsi", "noi", "Latem odpoczywamy nad morzem.", "D'estate", "al mare."),
+    c("riposarsi", "voi", "Odpoczywacie trochę?", "", "un po'?"),
+    c("prepararsi", "io", "Przygotowuję się do egzaminu.", "", "per l'esame."),
+    c("prepararsi", "tu", "Szykujesz się do wyjścia?", "", "per uscire?"),
+    c("prepararsi", "loro", "Sportowcy przygotowują się do meczu.", "Gli atleti", "per la partita."),
+    c("sentirsi", "io", "Dziś czuję się dobrze.", "Oggi", "bene."),
+    c("sentirsi", "tu", "Jak się czujesz?", "Come", "?"),
+    c("sentirsi", "lui", "Marco czuje się zmęczony.", "Marco", "stanco."),
+    c("sentirsi", "noi", "Czujemy się tu jak w domu.", "", "a casa qui."),
+
+    c("pp-mangiare", "io", "Wczoraj zjadłem pizzę.", "Ieri", "una pizza."),
+    c("pp-mangiare", "tu", "Co jadłeś na obiad?", "Che cosa", "a pranzo?"),
+    c("pp-mangiare", "noi", "W sobotę jedliśmy w restauracji.", "Sabato", "al ristorante."),
+    c("pp-parlare", "io", "Rozmawiałem z nauczycielem.", "", "con l'insegnante."),
+    c("pp-parlare", "lui", "Szef mówił przez godzinę.", "Il capo", "per un'ora."),
+    c("pp-parlare", "voi", "Rozmawialiście z Marią?", "", "con Maria?"),
+    c("pp-lavorare", "io", "W zeszłym tygodniu dużo pracowałem.", "La settimana scorsa", "molto."),
+    c("pp-lavorare", "loro", "Moi rodzice pracowali w Niemczech.", "I miei genitori", "in Germania."),
+    c("pp-lavorare", "tu", "Gdzie pracowałeś wcześniej?", "Dove", "prima?"),
+    c("pp-comprare", "noi", "Kupiliśmy nowy samochód.", "", "una macchina nuova."),
+    c("pp-comprare", "tu", "Kupiłeś chleb?", "", "il pane?"),
+    c("pp-comprare", "lui", "Luca kupił bilety na koncert.", "Luca", "i biglietti per il concerto."),
+    c("pp-studiare", "io", "Wczoraj wieczorem uczyłem się do północy.", "Ieri sera", "fino a mezzanotte."),
+    c("pp-studiare", "lui", "Gdzie studiował twój brat?", "Dove", "tuo fratello?"),
+    c("pp-studiare", "voi", "Uczyliście się do testu?", "", "per il test?"),
+    c("pp-giocare", "noi", "W niedzielę graliśmy w tenisa.", "Domenica", "a tennis."),
+    c("pp-giocare", "loro", "Dzieci bawiły się cały dzień.", "I bambini", "tutto il giorno."),
+    c("pp-giocare", "tu", "Grałeś w golfa?", "", "a golf?"),
+    c("pp-ascoltare", "io", "Słuchałem nowej płyty.", "", "il nuovo disco."),
+    c("pp-ascoltare", "voi", "Słuchaliście wiadomości?", "", "il telegiornale?"),
+    c("pp-ascoltare", "lui", "Nikt nie słuchał.", "Nessuno", "."),
+    c("pp-cercare", "io", "Szukałem cię wszędzie.", "Ti", "dappertutto."),
+    c("pp-cercare", "noi", "Szukaliśmy mieszkania przez miesiąc.", "", "casa per un mese."),
+    c("pp-cercare", "lui", "Czy ktoś mnie szukał?", "Qualcuno mi", "?"),
+    c("pp-pagare", "tu", "Ile zapłaciłeś za buty?", "Quanto", "le scarpe?"),
+    c("pp-pagare", "io", "Zapłaciłem kartą.", "", "con la carta."),
+    c("pp-pagare", "noi", "Zapłaciliśmy rachunek.", "", "il conto."),
+    c("pp-prendere", "io", "Wziąłem taksówkę, bo padało.", "", "un taxi perché pioveva."),
+    c("pp-prendere", "noi", "Wzięliśmy dwie kawy.", "", "due caffè."),
+    c("pp-prendere", "tu", "Wziąłeś parasol?", "", "l'ombrello?"),
+    c("pp-leggere", "io", "Przeczytałem tę książkę w tydzień.", "", "questo libro in una settimana."),
+    c("pp-leggere", "tu", "Czytałeś gazetę?", "", "il giornale?"),
+    c("pp-leggere", "loro", "Uczniowie przeczytali tekst.", "Gli studenti", "il testo."),
+    c("pp-scrivere", "io", "Napisałem maila do Marca.", "", "una mail a Marco."),
+    c("pp-scrivere", "lui", "Kto napisał tę piosenkę?", "Chi", "questa canzone?"),
+    c("pp-scrivere", "voi", "Napisaliście zadanie?", "", "il compito?"),
+    c("pp-vedere", "io", "Wczoraj widziałem Lucę w barze.", "Ieri", "Luca al bar."),
+    c("pp-vedere", "tu", "Widziałeś ten film?", "", "questo film?"),
+    c("pp-vedere", "noi", "Widzieliśmy Koloseum.", "", "il Colosseo."),
+    c("pp-fare", "tu", "Co robiłeś w weekend?", "Che cosa", "nel fine settimana?"),
+    c("pp-fare", "noi", "Zrobiliśmy dużo zdjęć.", "", "molte foto."),
+    c("pp-fare", "lui", "Wczoraj było bardzo gorąco.", "Ieri", "molto caldo."),
+    c("pp-fare", "io", "Rano zrobiłem zakupy.", "Stamattina", "la spesa."),
+    c("pp-bere", "io", "Wypiłem za dużo kawy.", "", "troppo caffè."),
+    c("pp-bere", "loro", "Goście wypili całe wino.", "Gli ospiti", "tutto il vino."),
+    c("pp-bere", "tu", "Piłeś coś?", "", "qualcosa?"),
+    c("pp-dormire", "io", "Spałem tylko pięć godzin.", "", "solo cinque ore."),
+    c("pp-dormire", "tu", "Dobrze spałeś?", "", "bene?"),
+    c("pp-dormire", "noi", "Spaliśmy w hotelu blisko dworca.", "", "in un albergo vicino alla stazione."),
+    c("pp-finire", "io", "Skończyłem pracę o szóstej.", "", "di lavorare alle sei."),
+    c("pp-finire", "lui", "Marco skończył studia w zeszłym roku.", "Marco", "l'università l'anno scorso."),
+    c("pp-finire", "voi", "Skończyliście ćwiczenie?", "", "l'esercizio?"),
+    c("pp-capire", "io", "Nie zrozumiałem pytania.", "Non", "la domanda."),
+    c("pp-capire", "tu", "Zrozumiałeś?", "", "?"),
+    c("pp-capire", "loro", "Studenci dobrze zrozumieli lekcję.", "Gli studenti", "bene la lezione."),
+    c("pp-aprire", "lui", "Kto otworzył okno?", "Chi", "la finestra?"),
+    c("pp-aprire", "io", "Otworzyłem butelkę wina.", "", "una bottiglia di vino."),
+    c("pp-aprire", "loro", "Otworzyli nową restaurację w centrum.", "", "un nuovo ristorante in centro."),
+    c("pp-mettere", "io", "Gdzie położyłem klucze?", "Dove", "le chiavi?"),
+    c("pp-mettere", "tu", "Dodałeś sól do makaronu?", "", "il sale nella pasta?"),
+    c("pp-mettere", "lui", "Anna włożyła czerwoną sukienkę.", "Anna", "il vestito rosso."),
+    c("pp-chiudere", "io", "Zamknąłem drzwi na klucz.", "", "la porta a chiave."),
+    c("pp-chiudere", "tu", "Zamknąłeś okno?", "", "la finestra?"),
+    c("pp-chiudere", "loro", "Zamknęli sklep wcześniej.", "", "il negozio prima."),
+    c("pp-dire", "lui", "Co powiedział lekarz?", "Che cosa", "il medico?"),
+    c("pp-dire", "io", "Nic nie powiedziałem.", "Non", "niente."),
+    c("pp-dire", "tu", "Powiedziałeś Marii prawdę?", "", "la verità a Maria?"),
+    c("pp-avere", "io", "Wczoraj miałem ciężki dzień.", "Ieri", "una giornata difficile."),
+    c("pp-avere", "noi", "Mieliśmy szczęście.", "", "fortuna."),
+    c("pp-avere", "loro", "Mieli problem z samochodem.", "", "un problema con la macchina."),
+    c("pp-andare", "io", "W zeszłym roku pojechałem do Włoch.", "L'anno scorso", "in Italia."),
+    c("pp-andare", "lui", "Anna poszła do lekarza.", "Anna", "dal medico.", ["è andata"]),
+    c("pp-andare", "noi", "W sobotę poszliśmy do kina.", "Sabato", "al cinema."),
+    c("pp-andare", "tu", "Dokąd pojechałeś na wakacje?", "Dove", "in vacanza?"),
+    c("pp-andare", "loro", "Marco i Luca pojechali nad morze.", "Marco e Luca", "al mare.", ["sono andati"]),
+    c("pp-venire", "lui", "Paolo nie przyszedł na lekcję.", "Paolo non", "a lezione.", ["è venuto"]),
+    c("pp-venire", "voi", "Przyjechaliście samochodem?", "", "in macchina?"),
+    c("pp-venire", "loro", "Moje koleżanki przyszły na imprezę.", "Le mie amiche", "alla festa.", ["sono venute"]),
+    c("pp-arrivare", "io", "Przyjechałem do Rzymu wczoraj wieczorem.", "", "a Roma ieri sera."),
+    c("pp-arrivare", "lui", "Pociąg przyjechał z opóźnieniem.", "Il treno", "in ritardo.", ["è arrivato"]),
+    c("pp-arrivare", "noi", "Dotarliśmy do hotelu o północy.", "", "in albergo a mezzanotte."),
+    c("pp-partire", "lui", "Giulia wyjechała do Paryża.", "Giulia", "per Parigi.", ["è partita"]),
+    c("pp-partire", "loro", "Autobusy odjechały.", "Gli autobus", ".", ["sono partiti"]),
+    c("pp-partire", "tu", "Kiedy wyjechałeś z Polski?", "Quando", "dalla Polonia?"),
+    c("pp-uscire", "io", "Wczoraj wieczorem wyszedłem z przyjaciółmi.", "Ieri sera", "con gli amici."),
+    c("pp-uscire", "lui", "Mama wyszła godzinę temu.", "La mamma", "un'ora fa.", ["è uscita"]),
+    c("pp-uscire", "voi", "Wychodziliście w sobotę?", "", "sabato?"),
+    c("pp-tornare", "io", "Wróciłem do domu późno.", "", "a casa tardi."),
+    c("pp-tornare", "loro", "Dzieci wróciły ze szkoły.", "I bambini", "da scuola.", ["sono tornati"]),
+    c("pp-tornare", "tu", "Kiedy wróciłeś z wakacji?", "Quando", "dalle vacanze?"),
+    c("pp-stare", "io", "Byłem w Neapolu przez trzy dni.", "", "a Napoli per tre giorni."),
+    c("pp-stare", "lui", "W zeszłym tygodniu Marco źle się czuł.", "La settimana scorsa Marco", "male.", ["è stato"]),
+    c("pp-stare", "noi", "Zostaliśmy w domu cały dzień.", "", "a casa tutto il giorno."),
+    c("pp-essere", "tu", "Byłeś w Wenecji?", "", "a Venezia?"),
+    c("pp-essere", "lui", "To był piękny dzień.", "", "una bella giornata.", ["è stata"]),
+    c("pp-essere", "loro", "Moi rodzice byli we Włoszech dwa razy.", "I miei genitori", "in Italia due volte.", ["sono stati"]),
+    c("pp-restare", "io", "Zostałem w biurze do siódmej.", "", "in ufficio fino alle sette."),
+    c("pp-restare", "lui", "Laura została w domu.", "Laura", "a casa.", ["è restata"]),
+    c("pp-restare", "noi", "Zostaliśmy w Rzymie tydzień.", "", "a Roma una settimana."),
+    c("pp-entrare", "io", "Wszedłem do sklepu.", "", "nel negozio."),
+    c("pp-entrare", "loro", "Złodzieje weszli przez okno.", "I ladri", "dalla finestra.", ["sono entrati"]),
+    c("pp-entrare", "lui", "Kto wszedł?", "Chi", "?", ["è entrato"]),
+  ];
+
+  const PRONOUNS_IT = { io: "Io", tu: "Tu", noi: "Noi", voi: "Voi" };
+  const PRONOUN_PL = /^(Ja|Ty|My|Wy) /;
+
+  /* Włoski zwykle pomija zaimek, więc ramki dla io, tu, noi, voi też go nie podają. */
+  function dropPronoun(slot) {
+    if (PRONOUNS_IT[slot.personId] !== slot.before) return slot;
+    const pl = slot.pl.replace(PRONOUN_PL, "");
+    return Object.assign({}, slot, { before: "", pl: pl.charAt(0).toUpperCase() + pl.slice(1) });
+  }
+
+  function joinIt(before, answer, after) {
+    let out = before ? before + " " + answer : answer;
+    if (after) out += (/^[.,;:!?]/.test(after) ? "" : " ") + after;
+    return out.charAt(0).toUpperCase() + out.slice(1);
+  }
+
   const covered = {};
   const cards = [];
   const seenIds = {};
+
+  function verbOf(verbId) {
+    const verb = DATA.VERBS.find(function (item) { return item.id === verbId; });
+    if (!verb) throw new Error("Brak czasownika " + verbId);
+    return verb;
+  }
+
+  function sourceCard(verbId, personId) {
+    const source = DATA.CARDS.find(function (card) { return card.id === verbId + ":" + personId; });
+    if (!source) throw new Error("Brak karty " + verbId + ":" + personId);
+    return source;
+  }
+
+  function push(id, verb, source, pl, before, after, answers, extra) {
+    if (seenIds[id]) throw new Error("Podwójna karta " + id);
+    seenIds[id] = true;
+    if (/[àèéìòù]/.test(pl)) throw new Error("Włoski akcent w polskim zdaniu " + id);
+    answers.forEach(function (answer) {
+      if (source.answers.indexOf(answer) === -1) throw new Error("Odpowiedź spoza form " + id + ": " + answer);
+    });
+    cards.push(Object.assign({
+      id: id,
+      sentence: true,
+      verbId: verb.id,
+      group: verb.group,
+      personId: source.personId,
+      weight: source.weight,
+      plSentence: pl,
+      itBefore: before,
+      itAfter: after,
+      answers: answers,
+      full: joinIt(before, answers[0], after),
+      why: source.why + " Czasownik: " + verb.infinitive + " (" + verb.pl + ").",
+      infinitive: verb.infinitive,
+      pl: verb.pl,
+      tense: source.tense,
+      base: source.base,
+    }, extra || {}));
+  }
+
   FRAMES.concat(MORE).forEach(function (frame) {
-    const verb = DATA.VERBS.find(function (item) { return item.id === frame.verbId; });
-    if (!verb) throw new Error("Brak czasownika " + frame.verbId);
+    const verb = verbOf(frame.verbId);
     covered[frame.verbId] = (covered[frame.verbId] || 0) + 1;
-    frame.slots.forEach(function (slot) {
-      const source = DATA.CARDS.find(function (card) {
-        return card.id === frame.verbId + ":" + slot.personId;
-      });
-      if (!source) throw new Error("Brak karty " + frame.verbId + ":" + slot.personId);
-      const answer = source.answers[0];
+    frame.slots.forEach(function (raw) {
+      const slot = dropPronoun(raw);
+      const source = sourceCard(frame.verbId, slot.personId);
       const before = slot.before || "";
       const after = slot.after || frame.after || "";
-      const full = [before, answer, after].filter(Boolean).join(" ");
       const id = "sent:" + frame.verbId + ":" + slot.personId + (frame.id ? ":" + frame.id : "");
-      if (seenIds[id]) throw new Error("Podwójna karta " + id);
-      seenIds[id] = true;
-      const surface = before + " " + after + " " + slot.pl;
+      const surface = before + " " + after;
       if (/[àèéìòù]/.test(surface)) throw new Error("Akcent w ramce " + id + ": " + surface);
-      cards.push({
-        id: id,
-        sentence: true,
-        verbId: frame.verbId,
-        group: verb.group,
-        personId: slot.personId,
-        weight: source.weight,
-        plSentence: slot.pl,
-        itBefore: before,
-        itAfter: after,
-        answers: [answer],
-        full: full,
-        why: source.why + " Czasownik: " + verb.infinitive + " (" + verb.pl + ").",
-        infinitive: verb.infinitive,
-        pl: verb.pl,
-      });
+      push(id, verb, source, slot.pl, before, after, source.answers.slice());
     });
+  });
+
+  const contextCount = {};
+  CONTEXT.forEach(function (row) {
+    const verb = verbOf(row.verbId);
+    const source = sourceCard(row.verbId, row.personId);
+    const key = row.verbId + ":" + row.personId;
+    contextCount[key] = (contextCount[key] || 0) + 1;
+    covered[row.verbId] = (covered[row.verbId] || 0) + 1;
+    const id = "ctx:" + key + ":" + contextCount[key];
+    const answers = row.answers || source.answers.slice();
+    push(id, verb, source, row.pl, row.before, row.after, answers, { context: true, weight: 4 });
   });
 
   DATA.VERBS.forEach(function (verb) {
     if (!covered[verb.id]) throw new Error("Brak zdania dla " + verb.id);
     if (covered[verb.id] < 3) throw new Error("Za mało zdań dla " + verb.id + ": " + covered[verb.id]);
   });
+  if (CONTEXT.length < 300) throw new Error("Za mało zdań w kontekście: " + CONTEXT.length);
 
-  return { CARDS: cards };
+  return { CARDS: cards, joinIt: joinIt };
 });

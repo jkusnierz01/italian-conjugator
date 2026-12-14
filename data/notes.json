@@ -1,0 +1,89 @@
+{
+  "errorTypes": {
+    "akcent": {
+      "label": "Akcent",
+      "group": "forma",
+      "note": "è (jest) to nie e (i). Akcent na końcu słowa jest obowiązkowy: città, caffè, perché, può, dà, c'è. W aplikacji wpisanie e' zamienia się na è, możesz też klikać przyciski akcentów."
+    },
+    "osoba": {
+      "label": "Zła osoba",
+      "group": "czasownik",
+      "note": "Końcówka mówi, kto robi: -o ja, -i ty, -a/-e on/ona, -iamo my, -ate/-ete/-ite wy, -ano/-ono oni. W polskim zdaniu patrz na końcówkę czasownika (jem, jesz, je), bo zaimka często nie ma."
+    },
+    "bezokolicznik": {
+      "label": "Bezokolicznik zamiast formy",
+      "group": "czasownik",
+      "note": "Po podmiocie potrzebna jest forma odmieniona: io mangio, nie io mangiare. Bezokolicznik zostaje po czasownikach modalnych i po piacere: voglio mangiare, posso entrare, mi piace leggere."
+    },
+    "inny_czasownik": {
+      "label": "Pomylony czasownik",
+      "group": "czasownik",
+      "note": "Typowe pary: essere/stare (być / mieć się, zostawać), sapere/conoscere (umieć, wiedzieć / znać kogoś lub miejsce), andare/venire (iść tam / przyjść tutaj), sentire/ascoltare (słyszeć / słuchać), vedere/guardare. Zapamiętuj całe połączenia: fare colazione, prendere un caffè, fare la spesa."
+    },
+    "koncowka": {
+      "label": "Końcówka",
+      "group": "czasownik",
+      "note": "-are: o, i, a, iamo, ate, ano. -ere: o, i, e, iamo, ete, ono. -ire: o, i, e, iamo, ite, ono. finire, capire, preferire, pulire dostają -isc- poza noi i voi: finisco, finisci, finisce, finiamo, finite, finiscono."
+    },
+    "czas": {
+      "label": "Zły czas",
+      "group": "czasownik",
+      "note": "Czas teraźniejszy: to, co robisz zwykle albo teraz (mangio). Passato prossimo: skończona czynność w przeszłości (ho mangiato). Słowa-sygnały przeszłości: ieri, stamattina, la settimana scorsa, l'anno scorso, già, due giorni fa."
+    },
+    "ausiliare": {
+      "label": "essere czy avere",
+      "group": "czasownik",
+      "note": "Passato prossimo = avere/essere + imiesłów. essere bierzesz z czasownikami ruchu i zmiany stanu (andare, venire, arrivare, partire, uscire, tornare, entrare, stare, restare, essere) i ze zwrotnymi. Wtedy imiesłów zgadza się z podmiotem: Anna è andata, siamo arrivati. Reszta z avere: ho mangiato, abbiamo visto."
+    },
+    "imieslow": {
+      "label": "Imiesłów",
+      "group": "czasownik",
+      "note": "Regularnie: -are → -ato, -ere → -uto, -ire → -ito. Nieregularne z A1: fare → fatto, prendere → preso, leggere → letto, scrivere → scritto, vedere → visto, mettere → messo, aprire → aperto, chiudere → chiuso, dire → detto, bere → bevuto, venire → venuto, essere i stare → stato."
+    },
+    "rodzajnik": {
+      "label": "Rodzajnik",
+      "group": "słowo",
+      "note": "Określony: il (il libro); lo przed s + spółgłoska, z, gn, ps (lo zaino, lo studente); l' przed samogłoską (l'amico, l'acqua); la (la casa). Liczba mnoga: i, gli (gli zaini, gli amici), le. Nieokreślony: un, uno (uno zaino), una, un' (un'amica). Ucz się słówek od razu z rodzajnikiem."
+    },
+    "rodzaj_zgoda": {
+      "label": "Rodzaj i zgodność",
+      "group": "słowo",
+      "note": "Przymiotnik i dzierżawczy zgadzają się z rzeczownikiem: il ragazzo alto, la ragazza alta, i ragazzi alti, le ragazze alte. Przymiotniki na -e mają jedną formę dla obu rodzajów: grande, verde (l. mn. grandi, verdi). Dzierżawcze: il mio libro, la mia casa, i miei amici, le mie amiche; członek rodziny w l. poj. bez rodzajnika: mia madre, tuo fratello."
+    },
+    "liczba_mnoga": {
+      "label": "Liczba mnoga",
+      "group": "słowo",
+      "note": "-o → -i (libro → libri), -a → -e (casa → case), -e → -i (chiave → chiavi). Bez zmiany: akcent na końcu (città, caffè), skróty (foto, bici, cinema) i słowa obce (film, bar). Pisownia: parco → parchi, amica → amiche, ale amico → amici. c'è + l. poj., ci sono + l. mn."
+    },
+    "przyimek": {
+      "label": "Przyimek",
+      "group": "zdanie",
+      "note": "a + miasto (a Roma), in + kraj i wiele miejsc (in Italia, in ufficio, in banca, in centro), transport: in treno, in macchina, ale a piedi. di: czyj, skąd (sono di Varsavia), da: u kogoś, od (vado dal medico, da lunedì). Ściągnięcia: a+il = al, in+il = nel, su+il = sul, di+il = del, da+il = dal; z la: alla, nella, sulla, della, dalla."
+    },
+    "pisownia": {
+      "label": "Pisownia",
+      "group": "forma",
+      "note": "Uważaj na podwójne spółgłoski (anno, nonno, pizza, caffè, mamma), ch/gh przed e, i (che, chi, spaghetti), gn i gli (bagno, figlio), sc (pesce, uscire). Przepisz słowo 3 razy i powiedz je na głos."
+    },
+    "nie_znam_slowa": {
+      "label": "Nie znam słowa",
+      "group": "słowo",
+      "note": "Tego słowa jeszcze nie pamiętasz. Posłuchaj nagrania w module Słownictwo, ułóż z nim jedno własne zdanie i wróć do niego jutro."
+    },
+    "szyk": {
+      "label": "Szyk zdania",
+      "group": "zdanie",
+      "note": "Przymiotnik zwykle stoi po rzeczowniku: una casa grande. non stoi tuż przed czasownikiem: non parlo inglese. Zaimki mi, ti, si stoją przed odmienionym czasownikiem: mi chiamo, ti alzi. Pytanie ma zwykle szyk zdania oznajmującego, zmienia się intonacja."
+    },
+    "zrozumienie": {
+      "label": "Zrozumienie",
+      "group": "zdanie",
+      "note": "Najpierw przeczytaj pytania, potem szukaj słów-kluczy: godzin, cen, miejsc, dni. Uważaj na przeczenia (non, mai, niente) i słowa zmieniające sens: ma, però, solo, anche."
+    },
+    "inne": {
+      "label": "Inny błąd",
+      "group": "zdanie",
+      "note": "Porównaj swoją odpowiedź z poprawną i zapisz różnicę własnymi słowami."
+    }
+  }
+}

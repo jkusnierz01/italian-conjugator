@@ -3,25 +3,43 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Czasowniki A1</title>
+    <title>Włoski A1</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="top">
       <div class="brand">
-        <p class="eyebrow">włoski · indicativo presente</p>
-        <h1>Czasowniki A1</h1>
+        <p class="eyebrow">włoski · przygotowanie do egzaminu A1</p>
+        <h1>Centrum nauki</h1>
       </div>
-      <nav class="tabs" aria-label="Widoki">
-        <button type="button" data-tab="drill" aria-current="page">Ćwiczenie</button>
-        <button type="button" data-tab="learn">Nauka</button>
-        <button type="button" data-tab="progress">Postęp</button>
+      <nav class="tabs" aria-label="Moduły">
+        <button type="button" data-tab="verbs" aria-current="page">Czasowniki</button>
+        <button type="button" data-tab="vocab">Słownictwo</button>
+        <button type="button" data-tab="grammar">Gramatyka</button>
+        <button type="button" data-tab="listening">Słuchanie</button>
+        <button type="button" data-tab="reading">Czytanie</button>
+        <button type="button" data-tab="writing">Pisanie</button>
+        <button type="button" data-tab="speaking">Mówienie</button>
+        <button type="button" data-tab="errors">Błędy</button>
       </nav>
     </header>
+    <div id="session-bar" class="session-bar" aria-live="polite"></div>
     <main id="app"></main>
+    <script src="js/core.js"></script>
+    <script src="js/classify.js"></script>
     <script src="data/verbs.js"></script>
     <script src="data/sentences.js"></script>
     <script src="data/writing.js"></script>
+    <script src="data/grammar.js"></script>
+    <script src="data/listening.js"></script>
+    <script src="data/reading.js"></script>
+    <script src="js/vocab.js"></script>
+    <script src="js/grammar.js"></script>
+    <script src="js/listening.js"></script>
+    <script src="js/reading.js"></script>
+    <script src="js/exam.js"></script>
+    <script src="js/speaking.js"></script>
+    <script src="js/errors.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

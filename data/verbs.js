@@ -94,7 +94,78 @@
       intro:
         "Na A1 to gotowe kawałki, nie pełna odmiana do wkuwania: mi chiamo, mi piace, c'è, vorrei.",
     },
+    {
+      id: "riflessivi",
+      title: "Czasowniki zwrotne",
+      mode: "reflexive",
+      intro:
+        "Zaimek mi, ti, si, ci, vi, si stoi przed odmienionym czasownikiem. Sam czasownik odmienia się regularnie: mi alzo, ti alzi, si alza.",
+    },
+    {
+      id: "passato-avere",
+      title: "Passato prossimo z avere",
+      mode: "passato",
+      aux: "avere",
+      intro:
+        "Skończona czynność w przeszłości: avere w czasie teraźniejszym + imiesłów. Imiesłów się nie zmienia: ho mangiato, abbiamo mangiato.",
+    },
+    {
+      id: "passato-essere",
+      title: "Passato prossimo z essere",
+      mode: "passato",
+      aux: "essere",
+      intro:
+        "Ruch i zmiana stanu: essere + imiesłów, który zgadza się z podmiotem jak przymiotnik: sono andato / andata, siamo andati / andate.",
+    },
   ];
+
+  const CLITICS = { io: "mi", tu: "ti", lui: "si", noi: "ci", voi: "vi", loro: "si" };
+  const AUX = {
+    avere: { io: "ho", tu: "hai", lui: "ha", noi: "abbiamo", voi: "avete", loro: "hanno" },
+    essere: { io: "sono", tu: "sei", lui: "è", noi: "siamo", voi: "siete", loro: "sono" },
+  };
+
+  function reflexive(base, conjugation, pl, forms) {
+    return {
+      id: base.slice(0, -1) + "si",
+      infinitive: base.slice(0, -1) + "si",
+      pl: pl,
+      group: "riflessivi",
+      kind: "reflexive",
+      base: base,
+      baseConjugation: conjugation,
+      forms: forms,
+    };
+  }
+
+  function pp(base, pl, aux, participle, irregular) {
+    const forms = {};
+    const alts = {};
+    PERSON_IDS.forEach(function (personId) {
+      const plural = personId === "noi" || personId === "voi" || personId === "loro";
+      if (aux === "avere") {
+        forms[personId] = AUX.avere[personId] + " " + participle;
+        return;
+      }
+      const stem = participle.slice(0, -1);
+      forms[personId] = AUX.essere[personId] + " " + stem + (plural ? "i" : "o");
+      alts[personId] = [AUX.essere[personId] + " " + stem + (plural ? "e" : "a")];
+    });
+    return {
+      id: "pp-" + base,
+      infinitive: base,
+      pl: pl,
+      group: aux === "avere" ? "passato-avere" : "passato-essere",
+      kind: "passato",
+      tense: "passato",
+      base: base,
+      aux: aux,
+      participle: participle,
+      irregularParticiple: Boolean(irregular),
+      forms: forms,
+      alts: alts,
+    };
+  }
 
   function f(io, tu, lui, noi, voi, loro) {
     return { io, tu, lui, noi, voi, loro };
@@ -644,11 +715,66 @@
         },
       ],
     },
+    reflexive("alzare", "are", "wstawać", f("mi alzo", "ti alzi", "si alza", "ci alziamo", "vi alzate", "si alzano")),
+    reflexive("svegliare", "are", "budzić się", f("mi sveglio", "ti svegli", "si sveglia", "ci svegliamo", "vi svegliate", "si svegliano")),
+    reflexive("lavare", "are", "myć się", f("mi lavo", "ti lavi", "si lava", "ci laviamo", "vi lavate", "si lavano")),
+    reflexive("vestire", "ire", "ubierać się", f("mi vesto", "ti vesti", "si veste", "ci vestiamo", "vi vestite", "si vestono")),
+    reflexive("divertire", "ire", "bawić się", f("mi diverto", "ti diverti", "si diverte", "ci divertiamo", "vi divertite", "si divertono")),
+    reflexive("riposare", "are", "odpoczywać", f("mi riposo", "ti riposi", "si riposa", "ci riposiamo", "vi riposate", "si riposano")),
+    reflexive("preparare", "are", "przygotowywać się", f("mi preparo", "ti prepari", "si prepara", "ci prepariamo", "vi preparate", "si preparano")),
+    reflexive("sentire", "ire", "czuć się", f("mi sento", "ti senti", "si sente", "ci sentiamo", "vi sentite", "si sentono")),
+    pp("mangiare", "jeść", "avere", "mangiato"),
+    pp("parlare", "mówić, rozmawiać", "avere", "parlato"),
+    pp("lavorare", "pracować", "avere", "lavorato"),
+    pp("comprare", "kupować", "avere", "comprato"),
+    pp("studiare", "uczyć się", "avere", "studiato"),
+    pp("giocare", "grać", "avere", "giocato"),
+    pp("ascoltare", "słuchać", "avere", "ascoltato"),
+    pp("cercare", "szukać", "avere", "cercato"),
+    pp("pagare", "płacić", "avere", "pagato"),
+    pp("prendere", "brać", "avere", "preso", true),
+    pp("leggere", "czytać", "avere", "letto", true),
+    pp("scrivere", "pisać", "avere", "scritto", true),
+    pp("vedere", "widzieć", "avere", "visto", true),
+    pp("fare", "robić", "avere", "fatto", true),
+    pp("bere", "pić", "avere", "bevuto", true),
+    pp("dormire", "spać", "avere", "dormito"),
+    pp("finire", "kończyć", "avere", "finito"),
+    pp("capire", "rozumieć", "avere", "capito"),
+    pp("aprire", "otwierać", "avere", "aperto", true),
+    pp("mettere", "kłaść", "avere", "messo", true),
+    pp("chiudere", "zamykać", "avere", "chiuso", true),
+    pp("dire", "powiedzieć", "avere", "detto", true),
+    pp("avere", "mieć", "avere", "avuto"),
+    pp("andare", "iść, jechać", "essere", "andato"),
+    pp("venire", "przychodzić", "essere", "venuto", true),
+    pp("arrivare", "przybywać", "essere", "arrivato"),
+    pp("partire", "wyjeżdżać", "essere", "partito"),
+    pp("uscire", "wychodzić", "essere", "uscito"),
+    pp("tornare", "wracać", "essere", "tornato"),
+    pp("stare", "być, zostawać", "essere", "stato", true),
+    pp("essere", "być", "essere", "stato", true),
+    pp("restare", "zostawać", "essere", "restato"),
+    pp("entrare", "wchodzić", "essere", "entrato"),
   ];
+
+  const REGULAR_PARTICIPLE = { are: "ato", ere: "uto", ire: "ito" };
 
   function defaultWhy(verb, personId, form) {
     const person = PERSONS[personId];
     if (verb.notes && verb.notes[personId]) return verb.notes[personId];
+    if (verb.kind === "passato") {
+      const plural = personId === "noi" || personId === "voi" || personId === "loro";
+      if (verb.aux === "essere") {
+        return "passato prossimo z `essere`: " + form + ". Imiesłów zgadza się z podmiotem: " +
+          (plural ? "-i (oni / mieszane), -e (same kobiety)." : "-o (on), -a (ona).");
+      }
+      return "passato prossimo z `avere`: " + AUX.avere[personId] + " + " + verb.participle +
+        (verb.irregularParticiple ? " (imiesłów nieregularny)." : ".");
+    }
+    if (verb.kind === "reflexive") {
+      return "Zwrotny: `" + CLITICS[personId] + "` przed czasownikiem → " + form + ".";
+    }
     if (verb.kind === "irregular" || verb.kind === "formula") {
       return verb.infinitive + ": " + (person ? person.it : personId) + " " + form;
     }
@@ -678,6 +804,8 @@
           leiNote: false,
           answers: [card.answer],
           why: card.why,
+          tense: "presente",
+          base: verb.id,
         };
       });
     }
@@ -695,8 +823,10 @@
         personIt: person.it,
         personPl: person.pl,
         leiNote: Boolean(person.lei),
-        answers: [form],
+        answers: [form].concat((verb.alts && verb.alts[personId]) || []),
         why: defaultWhy(verb, personId, form),
+        tense: verb.tense || "presente",
+        base: verb.base || verb.id,
       };
     });
   }
@@ -751,6 +881,27 @@
         problems.push("chiamarsi " + personId + ": jest " + chiamarsi.forms[personId] + ", oczekiwane " + expected);
       }
     });
+    const ids = {};
+    VERBS.forEach(function (verb) {
+      if (ids[verb.id]) problems.push("podwójne id " + verb.id);
+      ids[verb.id] = true;
+      if (verb.kind === "reflexive") {
+        const generated = conjugateRegular(verb.base, verb.baseConjugation, false);
+        PERSON_IDS.forEach(function (personId) {
+          const expected = CLITICS[personId] + " " + generated[personId];
+          if (verb.forms[personId] !== expected) {
+            problems.push(verb.infinitive + " " + personId + ": jest " + verb.forms[personId] + ", reguła daje " + expected);
+          }
+        });
+      }
+      if (verb.kind === "passato" && !verb.irregularParticiple) {
+        const ending = verb.base.slice(-3);
+        const expected = verb.base.slice(0, -3) + REGULAR_PARTICIPLE[ending];
+        if (verb.participle !== expected) {
+          problems.push(verb.base + ": imiesłów " + verb.participle + ", reguła daje " + expected);
+        }
+      }
+    });
     return problems;
   }
 
@@ -771,6 +922,8 @@
     GROUPS: GROUPS,
     VERBS: VERBS,
     CARDS: CARDS,
+    AUX: AUX,
+    CLITICS: CLITICS,
     conjugateRegular: conjugateRegular,
   };
 });
